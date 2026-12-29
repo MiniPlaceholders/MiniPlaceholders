@@ -112,11 +112,15 @@ final class ExpansionImpl implements Expansion {
 
   @Override
   public Collection<AudiencePlaceholder<?>> registeredAudiencePlaceholders() {
+    if (audiencePlaceholders.placeholders().length == 0) return List.of();
+
     return List.of((AudiencePlaceholder<?>[]) audiencePlaceholders.placeholders());
   }
 
   @Override
   public Collection<RelationalPlaceholder<?>> registeredRelationalPlaceholders() {
+    if (relationalPlaceholders.placeholders().length == 0) return List.of();
+
     return List.of((RelationalPlaceholder<?>[]) relationalPlaceholders.placeholders());
   }
 
