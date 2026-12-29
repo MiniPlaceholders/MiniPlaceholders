@@ -53,6 +53,18 @@ class ExpansionsTest implements MiniTest {
     }
 
     @Test
+    void globalOnlyExpansionHasNoAudienceOrRelationalPlaceholders() {
+        final Expansion expansion = Expansion.builder("test")
+                .globalPlaceholder("time", Tags.emptyGlobalPlaceholder())
+                .build();
+
+        assertAll(
+                () -> assertTrue(expansion.registeredAudiencePlaceholders().isEmpty()),
+                () -> assertTrue(expansion.registeredRelationalPlaceholders().isEmpty())
+        );
+    }
+
+    @Test
     void placeholdersByName() {
         final Expansion expansion = Expansion.builder("test")
                 .globalPlaceholder("someexpansion", Tags.emptyGlobalPlaceholder())
